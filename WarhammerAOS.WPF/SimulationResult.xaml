@@ -1,0 +1,176 @@
+﻿<Window x:Class="WarhammerAOS.WPF.SimulationWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Simulation d'attaque" Height="650" Width="700"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize">
+
+    <DockPanel Margin="15">
+
+        <!-- Titre du warscroll -->
+        <TextBlock DockPanel.Dock="Top"
+                   x:Name="TxtTitreWarscroll"
+                   FontSize="16" FontWeight="Bold"
+                   Margin="0,0,0,10"/>
+
+        <!-- Sélection du profil -->
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,10">
+            <Label Content="Profil d'arme :"/>
+            <ComboBox x:Name="CmbProfils"
+                      Width="200"
+                      Margin="5,0,0,0"/>
+        </StackPanel>
+
+        <Separator DockPanel.Dock="Top" Margin="0,0,0,10"/>
+
+        <!-- Paramètres de simulation -->
+        <Grid DockPanel.Dock="Top" Margin="0,0,0,10">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="250"/>
+                <ColumnDefinition Width="100"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Nombre de figurines -->
+            <Label Grid.Row="0" Grid.Column="0" Content="Nombre de figurines :"/>
+            <TextBox Grid.Row="0" Grid.Column="1"
+                     x:Name="TxtNombreFigs"
+                     IsReadOnly="True"
+                     Background="LightGray"
+                     Margin="0,3,10,3"/>
+
+            <!-- Sauvegarde adverse -->
+            <Label Grid.Row="1" Grid.Column="0" Content="Sauvegarde adverse (ex: 4 pour 4+) :"/>
+            <TextBox Grid.Row="1" Grid.Column="1"
+                     x:Name="TxtSauvegarde"
+                     Margin="0,3,10,3"
+                     Text="5"/>
+            <TextBlock Grid.Row="1" Grid.Column="2"
+                       Text="(7 = pas de sauvegarde)"
+                       VerticalAlignment="Center"
+                       Foreground="Gray"/>
+
+            <!-- Ward Save -->
+            <CheckBox Grid.Row="2" Grid.Column="0"
+                      x:Name="ChkWard"
+                      Content="Ward save adverse :"
+                      VerticalAlignment="Center"
+                      Margin="0,5,0,5"
+                      Checked="ChkWard_Checked"
+                      Unchecked="ChkWard_Unchecked"/>
+            <ComboBox Grid.Row="2" Grid.Column="1"
+                      x:Name="CmbWard"
+                      IsEnabled="False"
+                      Margin="0,3,10,3">
+                <ComboBoxItem Content="6" IsSelected="True"/>
+                <ComboBoxItem Content="5"/>
+            </ComboBox>
+            <TextBlock Grid.Row="2" Grid.Column="2"
+                       Text="(jet après sauvegarde normale)"
+                       VerticalAlignment="Center"
+                       Foreground="Gray"/>
+        </Grid>
+
+        <Separator DockPanel.Dock="Top" Margin="0,0,0,10"/>
+
+        <!-- Bonus/Malus -->
+        <GroupBox DockPanel.Dock="Top" Header="Bonus / Malus" Margin="0,0,0,10">
+            <Grid Margin="5">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Headers -->
+                <TextBlock Grid.Row="0" Grid.Column="0" Text="Attaques"    HorizontalAlignment="Center" FontWeight="Bold"/>
+                <TextBlock Grid.Row="0" Grid.Column="1" Text="Hit"         HorizontalAlignment="Center" FontWeight="Bold"/>
+                <TextBlock Grid.Row="0" Grid.Column="2" Text="Wound"       HorizontalAlignment="Center" FontWeight="Bold"/>
+                <TextBlock Grid.Row="0" Grid.Column="3" Text="Rend"        HorizontalAlignment="Center" FontWeight="Bold"/>
+                <TextBlock Grid.Row="0" Grid.Column="4" Text="Dégâts"      HorizontalAlignment="Center" FontWeight="Bold"/>
+
+                <!-- Contrôles +/- -->
+                <StackPanel Grid.Row="1" Grid.Column="0" Orientation="Horizontal" HorizontalAlignment="Center">
+                    <Button Content="-" Width="25" Click="BtnMoinsAttaques_Click"/>
+                    <TextBox x:Name="TxtBonusAttaques" Width="35" Text="0" TextAlignment="Center" Margin="3,0"/>
+                    <Button Content="+" Width="25" Click="BtnPlusAttaques_Click"/>
+                </StackPanel>
+
+                <StackPanel Grid.Row="1" Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Center">
+                    <Button Content="-" Width="25" Click="BtnMoinsHit_Click"/>
+                    <TextBox x:Name="TxtBonusHit" Width="35" Text="0" TextAlignment="Center" Margin="3,0"/>
+                    <Button Content="+" Width="25" Click="BtnPlusHit_Click"/>
+                </StackPanel>
+
+                <StackPanel Grid.Row="1" Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Center">
+                    <Button Content="-" Width="25" Click="BtnMoinsWound_Click"/>
+                    <TextBox x:Name="TxtBonusWound" Width="35" Text="0" TextAlignment="Center" Margin="3,0"/>
+                    <Button Content="+" Width="25" Click="BtnPlusWound_Click"/>
+                </StackPanel>
+
+                <StackPanel Grid.Row="1" Grid.Column="3" Orientation="Horizontal" HorizontalAlignment="Center">
+                    <Button Content="-" Width="25" Click="BtnMoinsRend_Click"/>
+                    <TextBox x:Name="TxtBonusRend" Width="35" Text="0" TextAlignment="Center" Margin="3,0"/>
+                    <Button Content="+" Width="25" Click="BtnPlusRend_Click"/>
+                </StackPanel>
+
+                <StackPanel Grid.Row="1" Grid.Column="4" Orientation="Horizontal" HorizontalAlignment="Center">
+                    <Button Content="-" Width="25" Click="BtnMoinsDegats_Click"/>
+                    <TextBox x:Name="TxtBonusDegats" Width="35" Text="0" TextAlignment="Center" Margin="3,0"/>
+                    <Button Content="+" Width="25" Click="BtnPlusDegats_Click"/>
+                </StackPanel>
+
+            </Grid>
+        </GroupBox>
+
+        <!-- Bouton Calculer -->
+        <Button DockPanel.Dock="Top"
+                Content="Calculer"
+                Width="100"
+                HorizontalAlignment="Left"
+                Margin="0,0,0,10"
+                Click="BtnCalculer_Click"/>
+
+        <Separator DockPanel.Dock="Top" Margin="0,0,0,10"/>
+
+        <!-- Boutons bas -->
+        <StackPanel DockPanel.Dock="Bottom"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Right"
+                    Margin="0,10,0,0">
+            <Button Content="Sauvegarder résultats" Width="140" Margin="0,0,10,0"
+                    Click="BtnSauvegarder_Click"/>
+            <Button Content="Fermer" Width="80"
+                    Click="BtnFermer_Click"/>
+        </StackPanel>
+
+        <!-- Résultats -->
+        <GroupBox Header="Résultats" Margin="0,0,0,10">
+            <DataGrid x:Name="DataGridResultats"
+                      AutoGenerateColumns="False"
+                      CanUserAddRows="False"
+                      IsReadOnly="True"
+                      Margin="5">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Arme"        Binding="{Binding WeaponName}"               Width="*"/>
+                    <DataGridTextColumn Header="Attaques"    Binding="{Binding NumberDiceRolled}"          Width="70"/>
+                    <DataGridTextColumn Header="Moy. dégâts" Binding="{Binding Moyenne, StringFormat=F2}"  Width="90"/>
+                    <DataGridTextColumn Header="Min"         Binding="{Binding Min}"                       Width="50"/>
+                    <DataGridTextColumn Header="Max"         Binding="{Binding Max}"                       Width="50"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </GroupBox>
+
+    </DockPanel>
+</Window>

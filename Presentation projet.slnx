@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="WarhammerAOS.Data/WarhammerAOS.Data.csproj" Id="68e307c9-1fbe-4a86-8250-1399a2fcfab7" />
+  <Project Path="WarhammerAOS.Registry/WarhammerAOS.Registry.csproj" Id="95cb01ab-cd04-4747-8424-dc1e4967889c" />
+  <Project Path="WarhammerAOS.WPF/WarhammerAOS.WPF.csproj" Id="80881af8-d668-42b1-9662-c685c5e0e118" />
+</Solution>
